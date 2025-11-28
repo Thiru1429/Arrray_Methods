@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JavaScript Core Concepts — Tailwind PDF</title>
+
+  <!-- Tailwind Play CDN (for quick prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: small print-friendly tweaks -->
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      pre { white-space: pre-wrap !important; word-break: break-word; }
+    }
+
+    /* Code block look (professional) */
+    pre.code {
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    }
+
+    /* Nice subtle vertical accent for section numbers */
+    .section-number {
+      width: 48px;
+      height: 48px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+    }
+
+    /* Page size and margins for nicer PDF print */
+    @page { size: A4; margin: 20mm; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 leading-relaxed">
+
+  <!-- Header -->
+  <header class="no-print">
+    <div class="max-w-6xl mx-auto p-6">
+      <div class="rounded-2xl overflow-hidden shadow-2xl">
+        <div class="bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-400 p-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">JavaScript Core Concepts — Professional Guide</h1>
+              <p class="mt-1 text-indigo-100">Shallow & Deep copy → Array methods → Callback methods → ES5 vs ES6 → ES6 features</p>
+            </div>
+            <div class="text-right">
+              <button onclick="window.print()" class="no-print inline-flex items-center gap-2 px-4 py-2 bg-white/90 text-slate-900 rounded-lg shadow hover:scale-[1.02] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2V9a2 2 0 012-2h16a2 2 0 012 2v7a2 2 0 01-2 2h-2M8 21h8"/></svg>
+                Export PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 bg-white">
+          <div class="text-sm text-slate-500">Author: Generated with Tailwind • Print-ready layout • Use browser printing for PDF</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content container -->
+  <main class="max-w-6xl mx-auto p-6 pb-24">
+
+    <!-- Section: Shallow Copy -->
+    <section class="mb-6">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-indigo-600">1</div>
+        <div class="flex-1">
+          <div class="bg-white shadow rounded-lg border border-slate-100 p-6">
+            <h2 class="text-xl font-bold text-sky-700">Shallow Copy</h2>
+            <p class="mt-3 text-slate-700">
+              <strong>Definition:</strong> A shallow copy copies only the top-level properties of an object or array. If a property is a reference (object/array), the reference is copied — not the nested value.
+            </p>
+
+            <h3 class="mt-4 font-semibold text-slate-800">Characteristics</h3>
+            <ul class="list-disc list-inside mt-2 text-slate-700">
+              <li>Copies only first level</li>
+              <li>Nested objects/arrays still reference the same memory</li>
+              <li>Common methods: <code class="rounded px-1 bg-slate-100">Object.assign()</code>, spread operator <code class="rounded px-1 bg-slate-100">{...obj}</code>, <code class="rounded px-1 bg-slate-100">slice()</code>, <code class="rounded px-1 bg-slate-100">concat()</code></li>
+            </ul>
+
+            <div class="mt-4">
+              <div class="text-sm font-medium text-slate-700 mb-2">Example</div>
+              <pre class="code bg-slate-900 text-slate-50"><code>// Shallow copy example
+const obj1 = { name: "Thiru", details: { age: 21 } };
+const obj2 = { ...obj1 };         // shallow
+obj2.details.age = 30;
+console.log(obj1.details.age);    // 30 — original changed (shared reference)</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Deep Copy -->
+    <section class="mb-6">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-emerald-600">2</div>
+        <div class="flex-1">
+          <div class="bg-white shadow rounded-lg border border-slate-100 p-6">
+            <h2 class="text-xl font-bold text-emerald-700">Deep Copy</h2>
+            <p class="mt-3 text-slate-700">
+              <strong>Definition:</strong> A deep copy creates an entirely independent clone of the original object, including nested objects and arrays — no shared references.
+            </p>
+
+            <h3 class="mt-4 font-semibold text-slate-800">Characteristics</h3>
+            <ul class="list-disc list-inside mt-2 text-slate-700">
+              <li>Duplicates all nested levels</li>
+              <li>No shared references — safe to modify independently</li>
+              <li>Common methods: <code class="rounded px-1 bg-slate-100">JSON.parse(JSON.stringify(obj))</code>, <code class="rounded px-1 bg-slate-100">structuredClone()</code> (modern), libraries like <code class="rounded px-1 bg-slate-100">lodash.cloneDeep()</code></li>
+            </ul>
+
+            <div class="mt-4">
+              <div class="text-sm font-medium text-slate-700 mb-2">Example</div>
+              <pre class="code bg-slate-900 text-slate-50"><code>// Deep copy example (simple)
+const obj1 = { name: "Thiru", details: { age: 21 } };
+const obj2 = JSON.parse(JSON.stringify(obj1));  // deep clone
+obj2.details.age = 30;
+console.log(obj1.details.age); // 21 — original unchanged</code></pre>
+              <div class="mt-3 text-xs text-slate-500">Note: JSON method doesn't copy functions, undefined, or special objects like Date/RegExp.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Array Methods -->
+    <section class="mb-6">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-indigo-500">3</div>
+        <div class="flex-1">
+          <div class="bg-white shadow-lg rounded-lg border border-slate-100 p-6">
+            <h2 class="text-xl font-bold text-indigo-700">Array Methods (Deep explanation & examples)</h2>
+            <p class="mt-3 text-slate-700">Below are commonly used array methods with short definitions and examples.</p>
+
+            <div class="grid md:grid-cols-2 gap-4 mt-4">
+              <!-- push/pop -->
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">push()</h4>
+                <p class="text-sm text-slate-700 mt-1">Adds one or more elements to the <strong>end</strong>. Returns new length.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [1,2];
+a.push(3,4); // a = [1,2,3,4]</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">pop()</h4>
+                <p class="text-sm text-slate-700 mt-1">Removes last element. Returns removed element.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [1,2,3];
+a.pop(); // returns 3, a = [1,2]</code></pre>
+              </div>
+
+              <!-- shift/unshift -->
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">unshift()</h4>
+                <p class="text-sm text-slate-700 mt-1">Adds elements to the <strong>start</strong>. Returns new length.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [2,3];
+a.unshift(1); // a = [1,2,3]</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">shift()</h4>
+                <p class="text-sm text-slate-700 mt-1">Removes first element. Returns removed value.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [1,2,3];
+a.shift(); // returns 1, a = [2,3]</code></pre>
+              </div>
+
+              <!-- slice/splice -->
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">slice(start,end)</h4>
+                <p class="text-sm text-slate-700 mt-1">Returns a new array from start (inclusive) to end (exclusive). Non-destructive.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [10,20,30,40];
+a.slice(1,3); // [20,30]</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">splice(start, deleteCount, ...items)</h4>
+                <p class="text-sm text-slate-700 mt-1">Destructive: remove, replace, or insert elements in-place.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>let a = [1,2,3,4];
+a.splice(1,2); // a = [1,4]
+a.splice(1,0,'x'); // insert → a = [1,'x',4]</code></pre>
+              </div>
+
+              <!-- indexOf/includes -->
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">indexOf() / includes()</h4>
+                <p class="text-sm text-slate-700 mt-1">Find index or check existence.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>['a','b','c'].indexOf('b'); // 1
+['a','b','c'].includes('d'); // false</code></pre>
+              </div>
+
+              <!-- reverse/join -->
+              <div class="p-4 border rounded-lg bg-gradient-to-b from-white to-slate-50">
+                <h4 class="font-semibold text-slate-800">reverse() / join()</h4>
+                <p class="text-sm text-slate-700 mt-1">reverse() is in-place. join() makes a string.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const a = [1,2,3];
+a.reverse(); // [3,2,1]
+[1,2,3].join('-'); // "1-2-3"</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Callback based methods -->
+    <section class="mb-6">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-sky-600">4</div>
+        <div class="flex-1">
+          <div class="bg-white shadow-lg rounded-lg border border-slate-100 p-6">
+            <h2 class="text-xl font-bold text-sky-700">Callback-based Methods (forEach, map, filter, find, findIndex, reduce, sort)</h2>
+            <p class="mt-3 text-slate-700">These methods accept callback functions and are essential for functional-style array processing.</p>
+
+            <div class="mt-4 grid md:grid-cols-2 gap-4">
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">forEach()</h4>
+                <p class="text-sm text-slate-700 mt-1">Iterates items; returns <em>undefined</em>. Cannot break with <code>break</code>.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>[1,2,3].forEach(x => console.log(x));</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">map()</h4>
+                <p class="text-sm text-slate-700 mt-1">Creates a new array by transforming elements — same length as original.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const d = [1,2,3].map(x => x*2); // [2,4,6]</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">filter()</h4>
+                <p class="text-sm text-slate-700 mt-1">Returns elements passing a condition.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>[1,2,3,4].filter(x => x%2===0); // [2,4]</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">find() / findIndex()</h4>
+                <p class="text-sm text-slate-700 mt-1">find() returns the first matching element; findIndex() returns its index.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>[1,2,3].find(x => x>1); // 2
+[1,2,3].findIndex(x => x>1); // 1</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">reduce()</h4>
+                <p class="text-sm text-slate-700 mt-1">Accumulates values to a single result (sum, max, object build).</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const sum = [1,2,3,4].reduce((acc,cur)=>acc+cur,0); // 10</code></pre>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-slate-50">
+                <h4 class="font-semibold text-slate-800">sort()</h4>
+                <p class="text-sm text-slate-700 mt-1">Sorts in-place. For numeric sort supply comparator.</p>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>[10,2,5].sort(); // ["10","2","5"]
+[10,2,5].sort((a,b)=>a-b); // [2,5,10]</code></pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: ES5 vs ES6 -->
+    <section class="mb-6">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-violet-600">5</div>
+        <div class="flex-1">
+          <div class="bg-white shadow-lg rounded-lg border border-slate-100 p-6">
+            <h2 class="text-xl font-bold text-violet-700">ES5 vs ES6 & ES6 Features</h2>
+
+            <h3 class="mt-3 font-semibold text-slate-800">Quick differences</h3>
+            <div class="mt-2 text-slate-700">
+              <ul class="list-disc list-inside">
+                <li><strong>ES5 (2009):</strong> var, function constructors, prototypes, no modules, function scope.</li>
+                <li><strong>ES6 / ES2015 (2015):</strong> let/const (block scope), arrow functions, classes, modules (import/export), template literals, destructuring, spread/rest, Promises, Map/Set, Symbol, generators.</li>
+              </ul>
+            </div>
+
+            <h3 class="mt-4 font-semibold text-slate-800">Major ES6 features (with small examples)</h3>
+            <div class="mt-2 space-y-3 text-slate-700">
+              <div>
+                <strong>let / const</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>let x = 10;
+const PI = 3.14;</code></pre>
+              </div>
+
+              <div>
+                <strong>Arrow functions</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const sum = (a,b) => a + b;</code></pre>
+              </div>
+
+              <div>
+                <strong>Template literals</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const name = 'Thiru';
+console.log(`Hello ${name}`);</code></pre>
+              </div>
+
+              <div>
+                <strong>Destructuring</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const [a,b] = [1,2];
+const {name,age} = {name:'T', age:21};</code></pre>
+              </div>
+
+              <div>
+                <strong>Spread & Rest</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const arr = [1,2];
+const copy = [...arr,3];
+function f(...args){ console.log(args); }</code></pre>
+              </div>
+
+              <div>
+                <strong>Classes</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>class Person {
+  constructor(name){ this.name = name; }
+}</code></pre>
+              </div>
+
+              <div>
+                <strong>Modules (import/export)</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>// export
+export const x = 10;
+// import
+import { x } from './file.js';</code></pre>
+              </div>
+
+              <div>
+                <strong>Promises</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const p = new Promise((res,rej)=>res('done'));
+p.then(v => console.log(v));</code></pre>
+              </div>
+
+              <div>
+                <strong>Map & Set / Symbols / Generators</strong>
+                <pre class="code bg-slate-900 text-slate-50 mt-2"><code>const m = new Map(); const s = new Set(); const sym = Symbol('id');
+function* gen(){ yield 1; yield 2; }</code></pre>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing notes -->
+    <section class="mb-12">
+      <div class="flex items-start gap-4">
+        <div class="section-number bg-slate-700">6</div>
+        <div class="flex-1">
+          <div class="bg-white shadow rounded-lg border border-slate-100 p-6">
+            <h2 class="text-lg font-bold text-slate-800">Notes & Next Steps</h2>
+            <ul class="list-disc list-inside mt-3 text-slate-700">
+              <li>To include more examples, diagrams or more pages, tell me what you want added (e.g., more array tasks, interview Q&A, diagrams).</li>
+              <li>If you want exact page breaks or a cover page optimized for printing, I can provide the HTML for that too.</li>
+              <li>After exporting to PDF, you can annotate or use it as slides handout.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer small -->
+    <footer class="text-center text-xs text-slate-500 mt-10 mb-20">
+      Generated · Tailwind layout — ready to print as PDF
+    </footer>
+
+  </main>
+
+  <!-- small script to show print dialog when user clicks export (already bound to button) -->
+  <script>
+    // no-op: print is triggered by button onClick
+  </script>
+</body>
+</html>
